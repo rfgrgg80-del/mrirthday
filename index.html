@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mree 🎂</title>
+
+<style>
+* { box-sizing: border-box; }
+body {
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+  background: linear-gradient(135deg,#ffe6f0,#ffd6e8);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.screen {
+  display:none;
+  background:#fff5fa;
+  width:600px;
+  padding:28px;
+  border-radius:22px;
+  text-align:center;
+  position:relative;
+  box-shadow:0 25px 50px rgba(0,0,0,.2);
+}
+.screen.active { display:block; }
+img { width:100%; border-radius:16px; margin-bottom:16px; }
+h1,p{margin:10px 0;}
+.buttons{display:flex;justify-content:center;gap:16px;margin-top:20px;position:relative;z-index:10;}
+button{padding:14px 22px;min-width:150px;font-size:16px;border-radius:999px;border:none;font-weight:600;cursor:pointer;}
+button:disabled{background:#ddd;color:#999;cursor:not-allowed;}
+.blue{background:#6fa8ff;color:white;}
+.pink{background:#ff8fc7;color:white;}
+.red{background:#ff6b6b;color:white;}
+.yellow{background:#ffe066;}
+.purple{background:#b388ff;color:white;}
+.green{background:#7bd389;}
+.runaway{position:relative;}
+.effect{pointer-events:none;position:fixed;z-index:1;}
+.tear{top:-10px;width:8px;height:16px;background:rgba(173,216,230,.7);border-radius:50%;animation:fall 3s linear infinite;}
+@keyframes fall{to{transform:translateY(110vh);}}
+.confetti{top:-10px;width:10px;height:10px;animation:confFall 3s linear infinite;}
+@keyframes confFall{to{transform:translateY(110vh) rotate(360deg);}}
+.hidden{opacity:0;transition:opacity 1s ease;}
+.show{opacity:1;}
+#cake{width:240px;cursor:pointer;animation:bounce 1.5s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="laugh" src="laugh.mp3"></audio>
+<audio id="heartfelt" src="heartfelt.mp3"></audio>
+<audio id="sad" src="sad.mp3"></audio>
+<audio id="birthday" src="birthday.mp3"></audio>
+
+<!-- PAGE 1 -->
+<div class="screen active" id="p1">
+  <img src="img1.jpg">
+  <h1>Mree 🎈</h1>
+  <p>1 more year to bleps & 2 brain cell activities</p>
+  <p>So how old are you turning?</p>
+  <div class="buttons">
+    <button class="blue" onclick="playLaughNext('p2')">12</button>
+    <button class="pink runaway" id="age21">21</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="screen" id="p2">
+  <img src="img2.jpg">
+  <h1>Really thought you could click 21?</h1>
+  <div class="buttons">
+    <button class="yellow" disabled>Next</button>
+    <button class="red" onclick="playHeartfeltNext('p3')">😡</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="screen" id="p3">
+  <img src="img3.jpg">
+  <h1>🤍</h1>
+  <p>Aight jk jk,<br>here’s to one of the prettiest,<br>empathetic women I’ve met</p>
+  <div class="buttons">
+    <button class="purple" onclick="playSadOnceNext('p4')">Next</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="screen" id="p4">
+  <img src="img4.jpg">
+  <h1>Mree… how could you ever do this to me — actually nvm</h1>
+  <div class="buttons">
+    <button class="red" onclick="go('p5')">Don’t you dare exit</button>
+    <button class="purple" onclick="go('p5')">Click at your own risk</button>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="screen" id="p5">
+  <img src="img5.jpg">
+  <h1>How could you ever…</h1>
+  <div class="buttons">
+    <button class="blue" onclick="playBirthday('p6')">😢</button>
+  </div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="screen" id="p6">
+  <div style="position: relative; min-height: 400px; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+    <img src="cake.png" id="cake" style="width:240px; cursor:pointer; animation:bounce 1.5s infinite;" alt="Cake">
+    <h1 id="finalText" class="hidden" style="text-align:center; margin-top:20px;">
+      🎉 HAPPY BIRTHDAY MREE 🎉<br><br>
+      You came into my life and became<br>
+      one of the best people I’ve ever met.<br><br>
+      Here’s to more laughter, goofiness,<br>
+      and me bullying you with your sister 💖
+    </h1>
+  </div>
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// PAGE 1 -> 2 Laugh
+function playLaughNext(nextId){
+  document.getElementById('laugh').play();
+  go(nextId);
+}
+
+// PAGE 2 -> 3 Heartfelt
+function playHeartfeltNext(nextId){
+  document.getElementById('heartfelt').play();
+  go(nextId);
+}
+
+// PAGE 3 -> 4 Sad (once)
+function playSadOnceNext(nextId){
+  document.getElementById('sad').play();
+  go(nextId);
+}
+
+// PAGE 5 -> 6 Birthday
+function playBirthday(nextId){
+  document.getElementById('birthday').play();
+  go(nextId);
+}
+
+// RUNAWAY 21 BUTTON
+const age21=document.getElementById('age21');
+age21.addEventListener('mouseenter',()=>{
+  const parent=age21.parentElement;
+  const maxX=parent.clientWidth-age21.offsetWidth;
+  const maxY=60;
+  age21.style.transform=`translate(${Math.random()*maxX - maxX/2}px, ${Math.random()*maxY}px)`;
+});
+
+// TEARS removed automatic play to prevent repeats
+
+// FINAL PAGE - cake click also plays birthday
+window.addEventListener('load', ()=>{
+  const cake=document.getElementById('cake');
+  cake.addEventListener('click', ()=>{
+    const finalText=document.getElementById('finalText');
+    if(finalText.classList.contains('show')) return;
+    finalText.classList.add('show');
+    document.getElementById('birthday').play();
+
+    for(let i=0;i<30;i++){
+      const c=document.createElement('div');
+      c.className='effect confetti';
+      c.style.left=Math.random()*100+'vw';
+      c.style.background=`hsl(${Math.random()*360},100%,70%)`;
+      document.body.appendChild(c);
+    }
+  });
+});
+</script>
+
+</body>
+</html>
